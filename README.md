@@ -68,6 +68,41 @@ transparent instances that camera drew of it after culling, in the last frame.
 turns the layers hidden this way back on. A layer the app has off cannot be hidden, and one the app
 turns back on itself is left to it.
 
+### Snapshots
+
+The Assets, Render targets, Meshes, Memory and Shaders tabs have a **Snapshots** section under
+their list. **Capture** takes a snapshot of what the tab measures at that moment, and it holds still
+while the app runs on. Click a snapshot to open it as a treemap in a tab of its own, added at the
+end of the tab bar and closed with its ×, or a middle click: a box per item sized by its bytes,
+inside a box per group, such as a texture inside Textures, or a mesh inside the model file it came
+from. Several can be open at once, and the treemap has the whole height of the panel while it
+shows; pop the panel out for more room. Click a group's name to open it. Ctrl + wheel or a pinch
+zooms at the pointer, drag moves around, and + and − zoom and 0 fits.
+
+Click an item's box to show it in the tab that lists it: a texture in Textures, a buffer in Memory,
+an attachment's render target in Render targets, and an asset, mesh or shader in its own tab.
+Snapshots hold what they measured weakly, so they keep nothing alive; an item destroyed since is no
+longer listed, and the treemap says so.
+
+Tick two snapshots and **Compare** opens one treemap of both: each box is the larger of the item's
+two sizes, with the bytes added marked red and the bytes removed striped green. **Size by change**
+sizes the boxes by how much they changed instead, and leaves out what did not, which finds a small
+leak among large textures. **Delete** removes the ticked snapshots and **Delete all** every one of
+the tab's.
+
+What each tab measures:
+
+| Tab | Sizes | Groups |
+|---|---|---|
+| Assets | file sizes, from the project, or as the browser timed the download | asset type |
+| Render targets | GPU memory of the attachments; multisampled buffers, internal depth and the swap chain estimated | render target |
+| Meshes | vertex and index buffers | model file, or how the mesh was found |
+| Memory | GPU memory of every texture and buffer | kind of resource |
+| Shaders | length of the source | shader family, the name up to its first dash |
+
+Snapshots and their treemap tabs last until the page of the app is reloaded. Deleting a snapshot
+leaves its treemap tabs open until they are closed.
+
 ### Step through a frame
 
 In the Frame graph tab, select a forward pass or one of its layer steps and turn on **Debug frame**.
